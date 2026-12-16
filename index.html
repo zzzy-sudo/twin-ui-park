@@ -67,13 +67,15 @@ const parkPages=[null,...[
 .business .biz-table tr+tr{border-top:1px solid var(--border)}
 .business .biz-table td:first-child{text-align:left}
 .business .biz-table tr:first-child{color:var(--muted-foreground);font-size:13px}
-.business .biz-map{display:grid;gap:4px;height:100%;grid-template-columns:23fr 9fr}
-.business .biz-map>div{display:grid;gap:4px}
-.business .biz-tile{display:flex;flex-direction:column;justify-content:center;padding:12px;border-radius:5px}
-.business .biz-tile strong{font-size:21px}
 .business .biz-svg{width:100%;flex:1;min-height:0;overflow:visible}
 .business .biz-line{background:color-mix(in srgb,currentColor 7%,transparent);height:9px;flex:1;border-radius:4px;position:relative}
 .business .biz-line i{display:block;height:100%;border-radius:4px}
+.business .biz-assets{height:100%;display:grid;grid-template-rows:24px repeat(4,minmax(0,1fr));font-variant-numeric:tabular-nums}
+.business .biz-assets>div{display:grid;align-items:center;grid-template-columns:66px minmax(0,1fr) 56px 55px;gap:10px}
+.business .biz-assets>div:first-child{color:var(--muted-foreground);font-size:13px}
+.business .biz-assets>div>:nth-last-child(-n+2){text-align:right}
+.business .biz-assets .biz-line{height:7px;background:transparent}
+.business .biz-assets strong{font-weight:550}
 .business .biz-gauge{display:grid;grid-template-columns:56% 1fr;align-items:center;gap:22px;height:100%}
 .business .biz-gauge>div{display:grid;gap:12px}
 .business .biz-gauge .biz-row{font-size:14px}
@@ -90,11 +92,6 @@ const parkPages=[null,...[
 .business .biz-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:100%}
 .business .biz-metrics>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:10px 12px;background:color-mix(in srgb,currentColor 4%,transparent);border:1px solid color-mix(in srgb,currentColor 6%,transparent);border-radius:7px}
 .business .biz-metrics strong{font-weight:550;font-size:24px;letter-spacing:-.6px}
-.business .biz-map{min-height:0;flex:1}
-.business .biz-map>div{min-height:0}
-.business .biz-tile{min-height:0;padding:6px 12px;font-size:13px;line-height:1.45}
-.business .biz-tile strong{font-size:18px;font-weight:550}
-.business .biz-tile:nth-child(2){padding-block:4px}
 .business .biz-stack{flex:none;height:14px}
 .business .biz-heat{display:flex;align-items:center;gap:3px}
 .business .biz-heat i{width:13px;height:10px;border-radius:2px}
@@ -178,11 +175,15 @@ function ParkBusiness({page,side,data:d,kit}){
  }
  if(page===2){
   if(left){
-   rows=[302,157,261,214]
-   const tile=i=>h('div',{className:'biz-tile',style:{background:['#2563d8','#427ed8','#93c5fd','#c3defb'][i],color:i<2?'white':'#122951'}},d.groups[i][0],h('strong',null,d.groups[i][1]+' 件'),(d.groups[i][1]/12.8).toFixed(1)+'%')
+   rows=[237,182,282,233]
+   const assetTotal=d.groups.reduce((sum,[,n])=>sum+n,0)
+   const largest=Math.max(...d.groups.map(([,n])=>n))
    const figures=mode==='当前'?d.zones[0]:d.zones[1],prior=mode==='当前'?d.zones[1]:d.zones[2]
    cards=[panel('资产分布',[
-    el('div','map',h('div',{style:{gridTemplateRows:'536fr 384fr'}},tile(0),tile(1)),h('div',{style:{gridTemplateRows:'224fr 136fr'}},tile(2),tile(3)))],note('共 1,280 件')),
+    el('div','assets',
+     h('div',null,h('span',null,'资产类别'),h('span'),h('span',null,'数量'),h('span',null,'占比')),
+     ...d.groups.map(([label,n])=>h('div',{key:label},h('span',null,label),line(100*n/largest,blue),h('strong',null,n.toLocaleString('en-US')),h('span',null,(n*100/assetTotal).toFixed(1)+'%'))))
+    ],note('共 '+assetTotal.toLocaleString('en-US')+' 件')),
     panel('资产状态',distribution([blue,pale,orange]),note('使用率 82.5%')),
     panel('分区空间利用率',[table(['区域','利用率','上期','变化'],...figures.map((n,i)=>['ABCD'[i]+' 区',el('div','cell',line(n,blue),h('b',null,n+'%')),prior[i]+'%',h('span',{style:{color:n>=prior[i]?green:orange}},(n>prior[i]?'+':'')+(n-prior[i]))])),note('变化按百分点计算')],toggle),
     ranks()]
