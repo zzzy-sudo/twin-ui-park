@@ -60,54 +60,69 @@ const parkPages=[null,...[
 .business .biz-row,.business .biz-legend{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .business .biz-legend{font-size:13px;justify-content:flex-start;gap:16px}
 .business .biz-muted,.business small{color:var(--muted-foreground);font-size:13px}
-.business .biz-val{font-size:30px;line-height:1.2;letter-spacing:-1px;font-weight:600}
+.business .biz-val{font-size:25px;line-height:1.2;letter-spacing:-1px;font-weight:600}
 .business .biz-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
-.business .biz-stack{display:flex;gap:3px;border-radius:5px;overflow:hidden;height:16px}
+.business .biz-stack{display:flex;gap:3px;border-radius:5px;overflow:hidden;height:10px;flex:none}
 .business .biz-table{width:100%;height:100%;border-collapse:collapse;text-align:right;font-size:14px}
-.business .biz-table tr+tr{border-top:1px solid var(--border)}
 .business .biz-table td:first-child{text-align:left}
 .business .biz-table tr:first-child{color:var(--muted-foreground);font-size:13px}
 .business .biz-svg{width:100%;flex:1;min-height:0;overflow:visible}
-.business .biz-line{background:color-mix(in srgb,currentColor 7%,transparent);height:9px;flex:1;border-radius:4px;position:relative}
-.business .biz-line i{display:block;height:100%;border-radius:4px}
-.business .biz-assets{height:100%;display:grid;grid-template-rows:24px repeat(4,minmax(0,1fr));font-variant-numeric:tabular-nums}
-.business .biz-assets>div{display:grid;align-items:center;grid-template-columns:66px minmax(0,1fr) 56px 55px;gap:10px}
-.business .biz-assets>div:first-child{color:var(--muted-foreground);font-size:13px}
-.business .biz-assets>div>:nth-last-child(-n+2){text-align:right}
-.business .biz-assets .biz-line{height:7px;background:transparent}
-.business .biz-assets strong{font-weight:550}
+.business .biz-split{display:grid;grid-template-columns:38% 1fr;gap:18px;align-items:center;min-height:0;height:100%}
+.business .biz-split svg{width:100%;height:100%;min-height:0;overflow:visible}
+.business .biz-list{display:grid;align-items:center;height:100%;grid-auto-rows:1fr;min-height:0}
+.business .biz-list>div{display:flex;align-items:center;gap:10px;line-height:1.3;white-space:nowrap}
+.business .biz-list>div>span:first-child{margin-right:auto}
+.business .biz-list strong{font-weight:550;text-align:right}
+.business .biz-list small{width:49px;text-align:right}
+.business .biz-list .biz-dot{border-radius:50%}
+.business .biz-plot{cursor:default;outline:none}
+.business .biz-plot:has([data-item]:is(:hover,:focus-visible)) [data-item]:not(:hover,:focus-visible){opacity:.32}
+.business [data-item]{transition:opacity .15s}
+.business .biz-split:has(.biz-list>div:hover) .biz-plot [data-item]{opacity:.28}
+.business .biz-split:has(.biz-list>div:nth-child(1):hover) .biz-plot [data-item="0"]{opacity:1}
+.business .biz-split:has(.biz-list>div:nth-child(2):hover) .biz-plot [data-item="1"]{opacity:1}
+.business .biz-split:has(.biz-list>div:nth-child(3):hover) .biz-plot [data-item="2"]{opacity:1}
+.business .biz-split:has(.biz-list>div:nth-child(4):hover) .biz-plot [data-item="3"]{opacity:1}
+.business .biz-mini{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px 18px;height:100%;min-height:0}
+.business .biz-mini>div{display:flex;align-items:center;gap:10px;min-height:0}
+.business .biz-mini svg{width:36%;max-height:100%}
+.business .biz-mini strong{display:block;font-weight:550;font-size:19px;line-height:1.4}
+.business .biz-track{height:14px;flex:1;background:var(--td-grid-color);mask:repeating-linear-gradient(to right,currentColor 0 1.7%,transparent 1.7% 2.5%);border-radius:2px}
+.business .biz-track i{display:block;height:100%;background:var(--chart-2)}
+.business .biz-stack>div{border-radius:4px}
+.business .biz-day .biz-guide{opacity:0}
+.business .biz-day:is(:hover,:focus-visible) .biz-guide{opacity:.09}
+.business .biz-day:focus-visible{outline:1px solid var(--chart-2)}
+.business .biz-day:is(:hover,:focus-visible) text{fill:var(--td-text);font-weight:650}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes biz-in{from{opacity:0;transform:translateY(5px)}}
+ @keyframes biz-draw{from{stroke-dashoffset:100}}
+ @keyframes biz-grow{from{transform:scaleX(0)}}
+ .business .biz-in{animation:biz-in .42s ease-out var(--delay,0ms) backwards}
+ .business .biz-draw{animation:biz-draw .75s cubic-bezier(.22,.68,.32,1) backwards}
+ .business .biz-track i,.business .biz-stack{animation:biz-grow .6s ease-out backwards;transform-origin:left}
+}
 .business .biz-gauge{display:grid;grid-template-columns:56% 1fr;align-items:center;gap:22px;height:100%}
 .business .biz-gauge>div{display:grid;gap:12px}
 .business .biz-gauge .biz-row{font-size:14px}
 .business .biz-gauge strong{font-size:17px;font-weight:550}
-.business .biz-line{height:8px}
-.business .biz-table{font-size:14px;font-variant-numeric:tabular-nums}
 .business .biz-table tr:first-child{background:color-mix(in srgb,currentColor 4%,transparent)}
 .business .biz-table td{padding:0 7px}
 .business .biz-table tr+tr{border-top:1px solid color-mix(in srgb,currentColor 9%,transparent)}
 .business .biz-table tr:hover:not(:first-child){background:color-mix(in srgb,var(--chart-2) 6%,transparent)}
-.business .biz-cell{display:flex;align-items:center;justify-content:flex-end;gap:8px}
-.business .biz-cell .biz-line{width:50px;flex:none;height:6px}
-.business .biz-cell b{min-width:34px;text-align:right;font-weight:500}
 .business .biz-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:100%}
 .business .biz-metrics>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:10px 12px;background:color-mix(in srgb,currentColor 4%,transparent);border:1px solid color-mix(in srgb,currentColor 6%,transparent);border-radius:7px}
 .business .biz-metrics strong{font-weight:550;font-size:24px;letter-spacing:-.6px}
-.business .biz-stack{flex:none;height:14px}
-.business .biz-heat{display:flex;align-items:center;gap:3px}
-.business .biz-heat i{width:13px;height:10px;border-radius:2px}
 .business .td-events{justify-content:flex-start!important}
 .business .td-composition-list .td-comp-name{min-width:90px}
-.business .biz-val{font-size:25px}
 .business .biz-figure{display:flex;align-items:baseline;gap:6px}
 .business .biz-totals{display:grid;grid-template-columns:repeat(3,1fr);font-size:13px;line-height:1.4}
 .business .biz-totals>div+div{border-left:1px solid color-mix(in srgb,currentColor 10%,transparent);padding-left:20px}
 .business .biz-totals strong{display:block;font-size:19px;font-weight:550;margin-top:2px}
-.business .biz-rings{display:grid;grid-template-columns:1fr 1fr;flex:1 1 auto;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px 12px}
-.business .biz-rings svg{min-height:0;max-height:100%;min-width:0}
 </style>
 <script>
 function ParkBusiness({page,side,data:d,kit}){
- const [h,Side,Panel,Segment,Trend,Compare,Goals,Events,useState,Composition]=kit
+ const [h,Side,Panel,Segment,Trend,Compare,,Events,useState,Composition]=kit
  const [period,setPeriod]=useState('近7天'),[mode,setMode]=useState('当前')
  const left=side==='left',blue='var(--chart-2)',pale='var(--chart-1)',green='var(--td-green)',red='var(--td-danger)',orange='var(--td-warning)',muted='var(--muted-foreground)'
 
@@ -128,29 +143,94 @@ function ParkBusiness({page,side,data:d,kit}){
   const n=points.length,w=308/n,top=Math.ceil(Math.max(...points.flatMap(p=>[p.v,p.prev]))/4)*4
   const Y=v=>129-115*v/top,X=i=>30+w*(i+.5)
   return svg(153,...[0,1,2,3,4].map(i=>h('g',null,h('path',{d:'M30 '+Y(i*top/4)+' H340',stroke:'currentColor',opacity:.12,strokeDasharray:'4 4'}),txt(23,Y(i*top/4)+4,i*top/4,12,muted,'end'))),
-   ...points.map((p,i)=>h('g',null,h('title',null,p.name+' · 本期 '+p.v+' / 上期 '+p.prev),h('rect',{x:X(i)-w*.26,y:Y(p.v),width:w*.52,height:129-Y(p.v),rx:3,fill:blue,opacity:.84}),txt(X(i),149,p.name,n>7?10:12,muted))),
+   ...points.map((p,i)=>group(i,h('title',null,p.name+' · 本期 '+p.v+' / 上期 '+p.prev),h('rect',{x:X(i)-w*.26,y:Y(p.v),width:w*.52,height:129-Y(p.v),rx:3,fill:blue,opacity:.84}),txt(X(i),149,p.name,n>7?10:12,muted))),
    h('polyline',{points:points.map((p,i)=>X(i)+','+Y(p.prev)).join(' '),stroke:orange,strokeWidth:2.3,fill:'none'}),
    ...points.map((p,i)=>h('circle',{cx:X(i),cy:Y(p.prev),r:3.4,fill:orange},h('title',null,'上期 '+p.prev))))
  }
- // Paired markers share a baseline so period-to-period changes stay visible.
+ // Shared Twin UI palette, with a cool intermediate tone for categorical data.
+ const teal='color-mix(in oklch,var(--chart-2),var(--td-green) 54%)',grid='var(--td-grid-color)',paper='var(--td-panel-solid)'
+ const palette=[blue,teal,pale,'color-mix(in oklch,var(--chart-4),var(--td-text) 17%)']
+ const group=(i,...kids)=>h('g',{className:'biz-in',style:{'--delay':i*38+'ms'}},...kids)
+ const dot=(cx,cy,r,fill)=>h('circle',{cx,cy,r,fill})
+ const rule=(x1,y1,x2,y2,stroke=grid,strokeWidth=1,dash)=>h('line',{x1,y1,x2,y2,stroke,strokeWidth,strokeDasharray:dash,strokeLinecap:'round'})
+ const ring=(x,y,r,width,n,tone)=>h('g',{transform:'rotate(-90 '+x+' '+y+')',fill:'none',strokeWidth:width},
+  h('circle',{cx:x,cy:y,r,stroke:grid}),h('circle',{className:'biz-draw',cx:x,cy:y,r,stroke:tone,pathLength:100,strokeDasharray:n+' 100',strokeLinecap:'round'}))
+ const split=(size,plot,list)=>el('div','split',h('svg',{className:'biz-plot',viewBox:'0 0 '+size+' '+size,'aria-hidden':true},...plot),el('div','list',...list))
+ const assets=total=>{
+  // Round cumulative boundaries so the four categories always occupy exactly 100 dots.
+  let end=0
+  const dots=d.groups.map(([,n],i)=>{
+   const start=Math.round(end*100/total)
+   end+=n
+   return h('g',{'data-item':i},...Array.from({length:Math.round(end*100/total)-start},(_,j)=>{
+    const k=j+start
+    return group(Math.floor(k/10),dot(6+k%10*12,6+Math.floor(k/10)*12,4.35,palette[i]))
+   }))
+  })
+  return split(120,dots,d.groups.map(([label,n],i)=>h('div',null,key(label,palette[i]),h('strong',null,n),h('small',null,(100*n/total).toFixed(1)+'%'))))
+ }
+ const budget=()=>{
+  const tones=[blue,teal,pale,orange]
+  return split(136,d.goals.map(([,n],i)=>h('g',{'data-item':i},ring(68,68,61-14*i,9,n,tones[i]))),
+   d.goals.map(([label,n],i)=>h('div',null,key(label,tones[i]),h('strong',null,n+'%'))))
+ }
+ const progress=()=>panel(d.titles[6],[el('div','mini',...d.goals.map(([label,n],i)=>h('div',null,
+  h('svg',{viewBox:'0 0 60 60'},ring(30,30,24,6,n,[blue,teal,orange,blue][i])),
+  h('div',null,note(label),h('strong',null,n+'%')))))])
+ const online=()=>{
+  const X=n=>92+(n-85)*13
+  return panel(d.titles[3],[svg(141,...[85,90,95,100].map(n=>h('g',null,rule(X(n),20,X(n),138,grid,1,'3 4'),txt(X(n),12,n+'%',12,muted))),
+   ...d.ranks.map(([label,n],i)=>{
+    const y=32+i*24
+    return group(i,txt(0,y+5,label,14,'currentColor','start'),rule(92,y,287,y),dot(X(n),y,8,'color-mix(in srgb,var(--chart-2) 15%,transparent)'),dot(X(n),y,4.5,blue),txt(343,y+5,n+'%',14,'currentColor','end'))
+   }))])
+ }
+ const buildings=()=>panel(d.titles[3],[svg(156,...[0,50,100].map(n=>h('g',null,rule(32,128-n,342,128-n,grid,1,'3 4'),txt(26,132-n,n,12,muted,'end'))),
+  ...d.ranks.map(([label,n],i)=>{
+   const x=63+i*62,y=128-n,c=i?teal:blue
+   return group(i,rule(x,128,x,y,c,2),dot(x,y,5.5,c),txt(x,y-13,n+'%',14),txt(x,152,label,13,muted))
+  }))],note('单位为 %'))
+ const teams=()=>panel(d.titles[3],d.ranks.map(([label,n],i)=>row(note('0'+(i+1)),h('span',{style:{width:68}},label),el('div','track',h('i',{style:{width:n+'%'}})),h('strong',{style:{width:40,textAlign:'right',fontWeight:550}},n+'%'))))
+ const quality=()=>{
+  const xy=(i,v)=>[172+Math.sin(i*Math.PI/2)*v*.55,77-Math.cos(i*Math.PI/2)*v*.55]
+  const polygon=(values,stroke,fill='none')=>h('polygon',{points:values.map((v,i)=>xy(i,v).join(',')).join(' '),stroke,fill,strokeWidth:fill==='none'?1:2})
+  return panel(d.titles[6],[svg(155,...[25,50,75,100].map(n=>polygon([n,n,n,n],grid)),rule(117,77,227,77),rule(172,22,172,132),
+   group(0,polygon(d.goals.map(([,v])=>v),blue,'color-mix(in srgb,var(--chart-2) 14%,transparent)'),
+   ...d.goals.map(([,v],i)=>dot(...xy(i,v),3.8,blue))),
+   ...d.goals.map(([label,v],i)=>i%2?h('g',null,txt(i===1?292:52,72,label,14,muted),txt(i===1?292:52,94,v+'%',17)):txt(172,i===0?12:154,label+'  '+v+'%',14)))])
+ }
+ // Shared time axis and an exact pair of values for each day or three-day interval.
  const completed=()=>{
-  const peak=Math.ceil(Math.max(...points.flatMap(p=>[p.v,p.prev]))/50)*50
-  const x=n=>55+n*222/peak
-  return svg(294,...[0,.5,1].map(k=>h('g',null,txt(x(peak*k),16,peak*k,12,muted),h('path',{d:'M'+x(peak*k)+' 24V290',stroke:'currentColor',opacity:.12,strokeDasharray:'3 4'}))),
+  const values=points.flatMap(p=>[p.v,p.prev]),step=period==='近7天'?50:100
+  const low=Math.floor(Math.min(...values)/step)*step,high=Math.ceil(Math.max(...values)/step)*step
+  const x=i=>48+277*i/(points.length-1),y=n=>189-(n-low)*166/(high-low)
+  const series=(field,color)=>h('g',null,h('polyline',{className:'biz-draw',points:points.map((p,i)=>x(i)+','+y(p[field])).join(' '),pathLength:100,strokeDasharray:'100 100',fill:'none',stroke:color,strokeWidth:2.3,strokeLinejoin:'round'}),
+    ...points.map((p,i)=>group(i,dot(x(i),y(p[field]),4.8,paper),dot(x(i),y(p[field]),3.3,color))))
+  return h('svg',{key:period,className:'biz-svg',viewBox:'0 0 344 292'},
+   ...Array.from({length:(high-low)/step+1},(_,i)=>{const n=low+step*i;return h('g',null,rule(33,y(n),340,y(n),grid,1,'3 4'),txt(27,y(n)+4,n,12,muted,'end'))}),
+   h('polygon',{className:'biz-in',points:[...points.map((p,i)=>x(i)+','+y(p.v)),...points.map((p,i)=>x(i)+','+y(p.prev)).reverse()].join(' '),fill:blue,opacity:.09}),
+   series('prev',orange),series('v',blue),rule(0,230,344,230),dot(13,249,4,blue),dot(13,275,4,orange),
    ...points.map(({name,v,prev},i)=>{
-    const y=28+(i+.5)*262/points.length
-    return h('g',null,h('title',null,name+' · 本期 '+v+' 单 / 上期 '+prev+' 单'),txt(0,y+4,name,13,muted,'start'),
-     h('path',{d:'M55 '+y+'H'+x(v),stroke:blue,opacity:.19,strokeWidth:10,strokeLinecap:'round'}),
-     h('path',{d:'M'+x(prev)+' '+y+'H'+x(v),stroke:blue,strokeWidth:2}),
-     h('circle',{cx:x(prev),cy:y,r:4.5,fill:orange}),h('circle',{cx:x(v),cy:y,r:5,fill:blue}),
-     txt(342,y+5,v,14,'currentColor','end'))
+    const label=name+'，本期 '+v+' 单，上期 '+prev+' 单'
+    return h('g',{className:'biz-day',tabIndex:0,role:'img','aria-label':label},
+     h('title',null,label),h('rect',{className:'biz-guide',x:x(i)-14,y:9,width:28,height:278,rx:5,fill:blue}),
+     txt(x(i),215,name,12,muted),txt(x(i),254,v,13),txt(x(i),280,prev,13,muted))
    }))
  }
+ const zones=()=>{
+  const pairs=mode==='当前'?d.comparison:d.comparisonPrevious
+  const Y=n=>151-(n-80)*6
+  return panel(d.titles[5],[row(note('单位为 %'),legend(key(mode==='当前'?'同期':'上期',pale),key(mode,blue))),
+   h('svg',{key:mode,className:'biz-svg',viewBox:'0 0 344 187'},
+    ...[80,90,100].map(n=>h('g',null,rule(32,Y(n),344,Y(n),grid,1,'3 4'),txt(24,Y(n)+4,n,12,muted,'end'))),
+    ...pairs.map(({name,v,prev},i)=>{
+     const x=68+i*77
+     return group(i,rule(x-16,Y(prev),x+16,Y(v),blue,2),dot(x-16,Y(prev),5,pale),dot(x+16,Y(v),5,blue),
+      txt(x-16,Y(prev)+(v>=prev?21:-13),prev,13,muted),txt(x+16,Y(v)+(v>=prev?-13:21),v,14),txt(x,184,name,14))
+    }))],toggle)
+ }
  const compare=()=>h(Compare,{title:d.titles[5],items:d.comparison,previousItems:d.comparisonPrevious})
- const goals=()=>h(Goals,{title:d.titles[6],items:d.targets})
  const events=()=>h(Events,{title:d.titles[7],items:d.events,limit:4})
- const ranks=()=>panel(d.titles[3],d.ranks.map(([t,n],i)=>row(note('0'+(i+1)),h('span',{style:{width:68}},t),line(n,blue),h('strong',{style:{width:46,textAlign:'right',fontWeight:500}},n+'%'))))
- const line=(n,tone)=>el('div','line',h('i',{style:{width:n+'%',background:tone}}))
  const figure=(n,u)=>el('span','figure',value(n),note(u))
  const distribution=tones=>[stack(d.status,tones),el('div','totals',...d.status.map(([t,n],i)=>h('div',null,key(t,tones[i]),h('strong',null,n.toLocaleString('en-US')))))]
  const prev=points.reduce((a,b)=>a+b.prev,0)
@@ -161,50 +241,54 @@ function ParkBusiness({page,side,data:d,kit}){
    rows=[208,268,183,275]
    const arc={d:'M16 107 A80 80 0 0 1 176 107',fill:'none',strokeWidth:14,strokeLinecap:'round',pathLength:100}
    const matrix=[[1,1,0,2,1,1,0],[2,1,3,0,2,2,2],[3,2,1,2,1,1,0],[2,3,2,1,1,1,3],[6,4,10,3,7,4,3]]
-   const heat=[.08,.23,.4,.6,.78,1]
+   const heat=[0,9.5,10.5,11.5,12.5]
    cards=[panel('设备在线率',[
-    el('div','gauge',h('svg',{viewBox:'0 0 192 130'},h('path',{...arc,stroke:'currentColor',opacity:.08}),h('path',{...arc,stroke:green,strokeDasharray:'94.1 100'}),txt(96,91,'94.1%',28),txt(96,116,'共 136 台',14,muted)),
+    el('div','gauge',h('svg',{viewBox:'0 0 192 130'},h('path',{...arc,stroke:'currentColor',opacity:.08}),h('path',{...arc,className:'biz-draw',stroke:green,strokeDasharray:'94.1 100'}),txt(96,91,'94.1%',28),txt(96,116,'共 136 台',14,muted)),
     h('div',null,...d.status.map(([label,n],i)=>row(key(label,[green,muted,red][i]),h('strong',null,n)))))],note('当前')),
-    panel('系统告警分布',[row(note('近 7 天 · 单位为次'),el('div','heat',note('低'),...heat.map((opacity,i)=>h('i',{style:{opacity,background:i===5?red:orange}})),note('高'))),
-     svg(171,...['6天前','5天前','4天前','3天前','2天前','昨日','今日'].map((t,j)=>txt(90+j*39,167,t,12,muted)),...matrix.map((r,i)=>h('g',null,txt(0,18+i*30,d.ranks[i][0],13,'currentColor','start'),...r.map((n,j)=>h('g',null,h('rect',{x:73+j*39,y:i*30,width:35,height:26,rx:4,fill:n>=5?red:orange,opacity:n>=5?.88:heat[n]}),txt(90+j*39,18+i*30,n,13,n>=5?'white':'currentColor'))))))]),
+    panel('系统告警分布',[row(note('近 7 天 · 单位为次'),legend(key('1–4 次',orange),key('5 次及以上',red))),
+     svg(171,...['6天前','5天前','4天前','3天前','2天前','昨日','今日'].map((t,j)=>txt(90+j*39,167,t,12,muted)),
+      ...matrix.map((r,i)=>h('g',null,txt(0,18+i*30,d.ranks[i][0],13,'currentColor','start'),
+       ...r.map((n,j)=>{
+        const x=90+j*39,y=13+i*30,tone=n>=5?red:orange
+        return group(j,h('title',null,d.ranks[i][0]+' · '+d.trend['近7天'][j].name+' · '+n+' 次'),
+         n?h('circle',{cx:x,cy:y,r:n>=5?13:heat[n],fill:tone,opacity:n>=5?.18:.075+.043*n}):dot(x,y,2.3,grid),
+         n?txt(x,y+5,n,14,'currentColor'):null)
+       }))))]),
     h(Composition,{title:'设备类型',items:d.categories,unit:'设备总数'}),compare()]
   }else{
    rows=[259,208,219,248]
-   cards=[panel('告警变化',[row(figure(sum,'次'),change(),legend(key('本期',blue),key('上期',orange))),barChart()],cycle),ranks(),goals(),events()]
+   cards=[panel('告警变化',[row(figure(sum,'次'),change(),legend(key('本期',blue),key('上期',orange))),barChart()],cycle),online(),progress(),events()]
   }
  }
  if(page===2){
   if(left){
-   rows=[237,182,282,233]
+   rows=[228,166,291,249]
    const assetTotal=d.groups.reduce((sum,[,n])=>sum+n,0)
-   const largest=Math.max(...d.groups.map(([,n])=>n))
    const figures=mode==='当前'?d.zones[0]:d.zones[1],prior=mode==='当前'?d.zones[1]:d.zones[2]
-   cards=[panel('资产分布',[
-    el('div','assets',
-     h('div',null,h('span',null,'资产类别'),h('span'),h('span',null,'数量'),h('span',null,'占比')),
-     ...d.groups.map(([label,n])=>h('div',{key:label},h('span',null,label),line(100*n/largest,blue),h('strong',null,n.toLocaleString('en-US')),h('span',null,(n*100/assetTotal).toFixed(1)+'%'))))
-    ],note('共 '+assetTotal.toLocaleString('en-US')+' 件')),
+   cards=[panel('资产分布',[assets(assetTotal)],note('共 '+assetTotal.toLocaleString('en-US')+' 件')),
     panel('资产状态',distribution([blue,pale,orange]),note('使用率 82.5%')),
-    panel('分区空间利用率',[table(['区域','利用率','上期','变化'],...figures.map((n,i)=>['ABCD'[i]+' 区',el('div','cell',line(n,blue),h('b',null,n+'%')),prior[i]+'%',h('span',{style:{color:n>=prior[i]?green:orange}},(n>prior[i]?'+':'')+(n-prior[i]))])),note('变化按百分点计算')],toggle),
-    ranks()]
+    panel('分区空间利用率',[table(['区域','利用率',mode==='当前'?'同期':'上期','变化'],...figures.map((n,i)=>['ABCD'[i]+' 区',h('strong',{style:{fontWeight:550}},n+'%'),prior[i]+'%',h('span',{style:{color:n>=prior[i]?green:orange}},(n>prior[i]?'+':'')+(n-prior[i]))])),note('变化按百分点计算')],toggle),
+    buildings()]
   }else{
-   rows=[158,258,270,248]
+   rows=[166,292,228,248]
    cards=[panel('今日能耗',[el('div','metrics',...d.metrics.slice(2).map(m=>h('div',null,row(note(m.name),h('span',{style:{color:green,fontSize:13}},'↓ '+m.delta.slice(1))),figure(m.value,m.unit))))]),
    h(Trend,{title:'用电趋势',summary:d.summary,unit:d.unit,periods:d.trend,variant:'area',changeTone:'success'}),
-   panel('月度预算使用率',[el('div','rings',...d.goals.map(([label,n],i)=>h('svg',{viewBox:'0 0 160 94',width:'100%',height:'100%'},h('circle',{cx:80,cy:36,r:31,stroke:'currentColor',opacity:.08,fill:'none',strokeWidth:7}),h('circle',{cx:80,cy:36,r:31,stroke:[blue,'#0dabc4','#8875dc',orange][i],fill:'none',strokeWidth:7,pathLength:100,strokeDasharray:n+' 100',strokeLinecap:'round',transform:'rotate(-90 80 36)'}),txt(80,41,n+'%',15),txt(80,91,label,14))))]),
+   panel('月度预算使用率',[budget()]),
    events()]
   }
  }
  if(page===3){
   if(left){
-   rows=[192,292,224,226]
-   cards=[panel('今日作业',[row(figure('320','单'),h('strong',{style:{color:green,fontSize:18}},'90% 已完成')),...distribution([green,blue,red])]),
-   panel('工单执行进度',[table(['工单类型','派发','完成','完成率'],...d.groups.map(([t,n],i)=>{const m=[140,69,50,29][i];return [t,n,m,el('div','cell',line(m*100/n,m/n<.85?orange:blue),h('b',null,(m*100/n).toFixed(1)+'%'))]})),row(note('今日未结 32 单'),note('含逾期 6 单'))]),
-   ranks(),goals()]
+   rows=[207,259,225,243]
+   const total=d.groups.reduce((sum,[,n])=>sum+n,0),done=d.status[0][1],rate=100*done/total
+   cards=[panel('今日作业',[split(136,[ring(68,68,57,10,rate,green),txt(68,68,rate+'%',26),txt(68,90,'完成率',14,muted)],
+    d.status.map(([label,n],i)=>h('div',null,key(label,[green,blue,red][i]),h('span',null,h('strong',null,n),' ',note('单')))))],note('共 '+total+' 单')),
+   panel('工单执行进度',[table(['工单类型','派发','完成','未结','完成率'],...d.groups.map(([t,n],i)=>{const m=[140,69,50,29][i];return [t,n,m,n-m,h('strong',{style:{fontWeight:550,color:m/n<.85?orange:'currentColor'}},(m*100/n).toFixed(1)+'%')]})),row(note('今日未结 '+(total-done)+' 单'),note('含逾期 '+d.status[2][1]+' 单'))]),
+   teams(),quality()]
   }else{
    rows=[410,288,248]
-   cards=[panel('完工量对比',[row(figure(sum.toLocaleString(),'单'),change(),note('日均 '+(sum/(period==='近7天'?7:30)).toFixed(1)+' 单')),legend(key('本期完工',blue),key('上期完工',orange)),completed()],cycle),
-   compare(),events()]
+   cards=[panel('完工量对比',[row(figure(sum.toLocaleString(),'单'),change(),note('日均 '+(sum/(period==='近7天'?7:30)).toFixed(1)+' 单')),row(legend(key('本期完工',blue),key('上期完工',orange)),note(period==='近7天'?'按日统计':'每 3 天合计')),completed()],cycle),
+   zones(),events()]
   }
  }
  return h(Side,{side,recipe:'standard',className:'business',style:{'--rows':rows.map(v=>'minmax(0,'+v+'fr)').join(' ')}},...cards)
