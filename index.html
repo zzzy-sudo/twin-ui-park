@@ -6003,47 +6003,101 @@ function updateWeather(time){
  scene.fog.color.lerp(mist,cloud)
  scene.background.lerp(mist,cloud)
  drops.visible=rain>0;flakes.visible=snow>0
- if(rain>0)rainClock.value+=dt
+ if(rain>0){rainClock.value+=dt;drops.material.uniforms.frameHeight.value=canvas.height}
  if(snow>0)snowClock.value+=dt
  if(f<1||rain>0||snow>0)draw()
 }
 // Falling particles share the scene depth buffer so walls and roofs occlude them.
-function precipitation(snow){
- const count=snow?12500:15500,points=[],seeds=[]
- for(let i=0;i<count;i++){
-  const x=Math.random()*880-440,z=Math.random()*880-440,h=Math.random()*115,r=Math.random()
-  for(let j=0;j<(snow?1:2);j++){points.push(x,h,z);seeds.push(r,j)}
- }
+// Instanced rain ribbons share the same depth test as the campus. Each head
+// follows a world-space trajectory. Only the soft width is camera-facing.
+function rainLayer(points,seeds){
+ const geo=new T.InstancedBufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute([-1,0,0, 1,0,0, 1,1,0, -1,1,0],3))
+ geo.setIndex([0,1,2,0,2,3])
+ geo.setAttribute('origin',new T.InstancedBufferAttribute(new Float32Array(points),3))
+ geo.setAttribute('seed',new T.InstancedBufferAttribute(new Float32Array(seeds),1))
+ geo.instanceCount=seeds.length
+ const mat=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,side:T.DoubleSide,
+  uniforms:{clock:rainClock,amount:weather,night:dusk,frameHeight:{value:canvas.height}},
+  vertexShader:`
+   attribute vec3 origin;
+   attribute float seed;
+   uniform float clock,frameHeight;
+   uniform vec3 amount;
+   varying vec2 ribbon;
+   varying float alpha;
+   void main(){
+    float height=mod(origin.y-clock*(62.+28.*seed),115.);
+    vec3 wind=vec3(.18+.04*seed,1.,.04*seed);
+    vec4 head=modelViewMatrix*vec4(origin.x+wind.x*height,height,origin.z+wind.z*height,1.);
+    float depth=max(1.,-head.z);
+    float nearRain=1.-smoothstep(390.,960.,depth);
+    float focal=projectionMatrix[1][1];
+    // Keep long trails out of close-ups while preserving parallax.
+    float lengthScale=clamp(7.45/focal*depth/675.,.14,1.25);
+    vec3 along=mat3(modelViewMatrix)*wind;
+    vec4 eye=head;
+    eye.xyz+=along*position.y*(2.8+2.6*seed)*pow(lengthScale,.72);
+    vec2 dir=along.xy+head.xy*along.z/depth;
+    vec2 side=vec2(dir.y,-dir.x)/max(length(dir),.001);
+    float width=(1.45+seed*.9)*(.78+.42*nearRain);
+    eye.xy+=side*position.x*max(width/900.,1.35/frameHeight)*depth/focal;
+    gl_Position=projectionMatrix*eye;
+    ribbon=position.xy;
+    alpha=amount.y*(.34+.27*seed)*(.49+.72*nearRain)*
+      smoothstep(0.,2.,height)*(1.-smoothstep(95.,115.,height));
+   }`,
+  fragmentShader:`
+   uniform float night;
+   varying vec2 ribbon;
+   varying float alpha;
+   void main(){
+    float body=1.-smoothstep(.12,1.,abs(ribbon.x));
+    float taper=smoothstep(0.,.08,ribbon.y)*(1.-smoothstep(.06,1.,ribbon.y));
+    gl_FragColor=vec4(vec3(.79,.915,1.)*(1.-.24*night),alpha*body*taper);
+    #include <colorspace_fragment>
+   }`
+ })
+ mat.forceSinglePass=true
+ return new T.Mesh(geo,mat)
+}
+function snowLayer(points,seeds){
  const geo=new T.BufferGeometry()
  geo.setAttribute('position',new T.Float32BufferAttribute(points,3))
- geo.setAttribute('seed',new T.Float32BufferAttribute(seeds,2))
+ geo.setAttribute('seed',new T.Float32BufferAttribute(seeds,1))
  const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,
- uniforms:{clock:snow?snowClock:rainClock,amount:weather,night:dusk},
+ uniforms:{clock:snowClock,amount:weather,night:dusk},
  vertexShader:`
- attribute vec2 seed;
+ attribute float seed;
  uniform float clock;
  uniform vec3 amount;
  varying float alpha;
  void main(){
-  float speed=${snow?'3.4+seed.x*4.':'56.+seed.x*26.'};
-  float height=mod(position.y-clock*speed,115.);
+  float height=mod(position.y-clock*(3.4+seed*4.),115.);
   vec3 p=vec3(position.x,height,position.z);
   p.x+=height*.15;
-  ${snow?'p.x+=1.8*sin(clock*1.7+position.z);p.z+=cos(clock+position.x);':'p+=vec3(.15,1.,0.)*seed.y*(1.6+1.5*seed.x);'}
+  p.x+=1.8*sin(clock*1.7+position.z);p.z+=cos(clock+position.x);
   vec4 eye=modelViewMatrix*vec4(p,1.);
   gl_Position=projectionMatrix*eye;
-  gl_PointSize=clamp((1.7+seed.x*3.1)*650./max(eye.z*-1.,1.),1.,6.);
-  alpha=smoothstep(0.,2.,height)*(1.-smoothstep(95.,115.,height))*
-   ${snow?'amount.z*(.55+.42*seed.x)':'amount.y*(.25-.21*seed.y)'};
+  gl_PointSize=clamp((1.7+seed*3.1)*650./max(eye.z*-1.,1.),1.,6.);
+  alpha=smoothstep(0.,2.,height)*(1.-smoothstep(95.,115.,height))*amount.z*(.55+.42*seed);
  }`,
  fragmentShader:`varying float alpha;uniform float night;
  void main(){
- float a=alpha;
- ${snow?'a*=1.-smoothstep(.13,.5,length(gl_PointCoord-.5));':''}
- gl_FragColor=vec4(vec3(.80,.91,1.)*(1.-.28*night),a);
- #include <colorspace_fragment>
+  float a=alpha*(1.-smoothstep(.13,.5,length(gl_PointCoord-.5)));
+  gl_FragColor=vec4(vec3(.80,.91,1.)*(1.-.28*night),a);
+  #include <colorspace_fragment>
  }`})
- const layer=snow?new T.Points(geo,mat):new T.LineSegments(geo,mat)
+ return new T.Points(geo,mat)
+}
+function precipitation(snow){
+ const count=snow?12500:21000,points=[],seeds=[]
+ for(let i=0;i<count;i++){
+  const x=Math.random()*880-440,z=Math.random()*880-440,h=Math.random()*115,r=Math.random()
+  points.push(x,h,z);seeds.push(r)
+ }
+ const layer=snow?snowLayer(points,seeds):rainLayer(points,seeds)
  layer.frustumCulled=false;layer.visible=false;layer.renderOrder=4
  scene.add(layer);return layer
 }
